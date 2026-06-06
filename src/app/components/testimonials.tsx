@@ -10,8 +10,7 @@ import {
   Carousel,
   CarouselContent,
   CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
+  useCarousel,
 } from "@/components/ui/carousel"
 import Autoplay from "embla-carousel-autoplay"
 
@@ -39,7 +38,7 @@ const reviews = [
     title: "European Splendours",
     rating: 5,
     tag: "Family",
-    quote: "Excellent Management, great care and an awesome experience. Would love to travel with Tripusers again and again!",
+    quote: "Excellent Management, great care and an awesome experience. Would love to travel with Tours again and again!",
     author: "Venkataraman",
     date: "Apr, 2026",
     manager: "Kiran Jadhav",
@@ -50,7 +49,7 @@ const reviews = [
     title: "Coorg Mysore Ooty",
     rating: 5,
     tag: "Customized Holidays",
-    quote: "We went to Coorg, Mysore and Ooty customized tour arranged by Tripusers. It was awesome experience. Right from booking till end of tour...",
+    quote: "We went to Coorg, Mysore and Ooty customized tour arranged by Tours. It was awesome experience. Right from booking till end of tour...",
     author: "Hiren",
     date: "Apr, 2026",
     manager: "Rahul Sharma",
@@ -72,7 +71,7 @@ const reviews = [
     title: "Exotic Bali Stay",
     rating: 5,
     tag: "Honeymoon",
-    quote: "Our honeymoon in Bali was like a dream. The private villas and island hopping were perfectly organized. Thank you Tripusers!",
+    quote: "Our honeymoon in Bali was like a dream. The private villas and island hopping were perfectly organized. Thank you Tours!",
     author: "Arjun & Sneha",
     date: "May, 2026",
     manager: "Wayan Putra",
@@ -91,6 +90,33 @@ const reviews = [
   }
 ]
 
+function CarouselControls() {
+  const { scrollPrev, scrollNext, canScrollPrev, canScrollNext } = useCarousel()
+
+  return (
+    <div className="flex items-center gap-2 shrink-0">
+      <button
+        type="button"
+        onClick={scrollPrev}
+        disabled={!canScrollPrev}
+        className="h-10 w-10 rounded-full border-2 border-[#FFB800] text-[#FFB800] hover:bg-[#FFB800] hover:text-[#0B1B3D] flex items-center justify-center transition-all duration-300 disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-[#FFB800] cursor-pointer"
+        aria-label="Previous testimonial"
+      >
+        <ChevronLeft className="h-5 w-5" />
+      </button>
+      <button
+        type="button"
+        onClick={scrollNext}
+        disabled={!canScrollNext}
+        className="h-10 w-10 rounded-full border-2 border-[#FFB800] text-[#FFB800] hover:bg-[#FFB800] hover:text-[#0B1B3D] flex items-center justify-center transition-all duration-300 disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-[#FFB800] cursor-pointer"
+        aria-label="Next testimonial"
+      >
+        <ChevronRight className="h-5 w-5" />
+      </button>
+    </div>
+  )
+}
+
 export function Testimonials() {
   const plugin = React.useMemo(
     () => Autoplay({ delay: 4000, stopOnInteraction: false }),
@@ -98,109 +124,129 @@ export function Testimonials() {
   )
 
   return (
-    <section className="py-6 md:py-8 bg-slate-900 overflow-hidden rounded-[1.5rem] md:rounded-[2rem] mx-4 md:mx-8 my-4">
-      <div className="container mx-auto px-4">
-        {/* Header Title */}
-        <h2 className="text-center text-white text-base md:text-lg font-black mb-4 md:mb-6 tracking-tight opacity-90 uppercase">
-          Trusted by Tripusers guests across the World
-        </h2>
+    <section className="py-8 md:py-12 bg-gradient-to-br from-[#091530] via-[#0B1B3D] to-[#050C1C] overflow-hidden rounded-[2rem] md:rounded-[2.5rem] mx-4 md:mx-8 my-4 relative">
+      {/* Background visual accents */}
+      <div className="absolute top-0 left-1/4 w-96 h-96 bg-[#FFB800]/5 rounded-full blur-[100px] pointer-events-none" />
+      <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-[#FFB800]/5 rounded-full blur-[100px] pointer-events-none" />
 
-        {/* Stats Row */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8 mb-6 md:mb-8 max-w-4xl mx-auto">
-          {stats.map((stat, i) => (
-            <div key={i} className="flex flex-col items-center text-center space-y-1.5">
-              <div className="h-8 w-8 rounded-lg bg-white/10 flex items-center justify-center border border-white/10">
-                <stat.icon className="h-4 w-4 text-yellow-400" />
+      <div className="container mx-auto px-4 md:px-8">
+        <Carousel
+          opts={{
+            align: "start",
+            loop: true,
+          }}
+          plugins={[plugin]}
+          className="w-full"
+        >
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+            {/* Left Column (Sticky Control Panel) */}
+            <div className="lg:col-span-5 flex flex-col justify-center text-left">
+              <Badge
+                variant="outline"
+                className="border-[#FFB800]/30 text-[#FFB800] bg-[#FFB800]/5 px-3 py-1 rounded-full text-[10px] md:text-xs font-semibold tracking-wider uppercase font-sans w-fit mb-2.5"
+              >
+                Testimonials
+              </Badge>
+              <h2 className="text-2xl md:text-3xl lg:text-4xl font-helvetica font-black tracking-tight leading-tight text-white max-w-xl">
+                Trusted by <span className="text-[#FFB800]">Tours guests</span> across the World
+              </h2>
+              <p className="text-slate-400 font-sans text-xs md:text-sm max-w-md mt-1.5">
+                Hear from our wonderful travellers who have experienced the magic of seamless journeys.
+              </p>
+
+              {/* Stats Compact Row (Single-line border-y bar) */}
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 my-5 text-xs font-sans border-y border-white/10 py-3 max-w-md">
+                {stats.map((stat, i) => (
+                  <div key={i} className="flex items-center gap-1.5">
+                    <span className="font-helvetica font-black text-[#FFB800] text-sm md:text-base leading-none">{stat.value}</span>
+                    <span className="text-slate-300 text-[8px] font-bold uppercase tracking-wider whitespace-nowrap leading-none">{stat.label}</span>
+                  </div>
+                ))}
               </div>
-              <div>
-                <p className="text-lg md:text-xl font-black text-white">{stat.value}</p>
-                <p className="text-[8px] md:text-[9px] font-bold text-slate-400 uppercase tracking-widest leading-none">
-                  {stat.label}
-                </p>
+
+              {/* Actions Row */}
+              <div className="flex flex-wrap items-center gap-3">
+                <Button className="bg-transparent hover:bg-[#FFB800] text-[#FFB800] hover:text-slate-900 border-2 border-[#FFB800] font-helvetica font-black px-5 py-3.5 h-auto rounded-full shadow-lg hover:shadow-[#FFB800]/20 transition-all duration-300 hover:-translate-y-0.5 uppercase tracking-widest text-[9px] md:text-xs">
+                  Read 15K+ Reviews
+                </Button>
+                <CarouselControls />
               </div>
             </div>
-          ))}
-        </div>
 
-        {/* Reviews Carousel */}
-        <div className="relative group max-w-6xl mx-auto">
-          <Carousel
-            opts={{
-              align: "start",
-              loop: true,
-            }}
-            plugins={[plugin]}
-            className="w-full"
-          >
-            <CarouselContent className="-ml-3">
-              {reviews.map((review) => (
-                <CarouselItem key={review.id} className="pl-3 md:basis-1/2 lg:basis-1/3">
-                  <div className="bg-white rounded-[1.2rem] md:rounded-[1.5rem] p-4 md:p-5 h-full flex flex-col justify-between shadow-2xl relative overflow-hidden group/card transition-all hover:-translate-y-1">
-                    <Quote className="absolute -top-2 -right-2 h-12 w-12 text-slate-50 opacity-10 group-hover/card:opacity-20 transition-opacity" />
-                    
-                    <div>
-                      <div className="flex items-center justify-between mb-2">
-                        <div className="flex gap-0.5">
-                          {[...Array(review.rating)].map((_, i) => (
-                            <Star key={i} className="h-2 w-2 fill-yellow-400 text-yellow-400" />
-                          ))}
-                        </div>
-                        <Badge variant="outline" className="text-[7px] font-black border-red-200 text-red-600 bg-red-50 py-0 uppercase px-1">
-                          {review.tag}
-                        </Badge>
-                      </div>
+            {/* Right Column (Reviews Slider) */}
+            <div className="lg:col-span-7 overflow-hidden relative">
+              <CarouselContent className="-ml-3 md:-ml-4 py-1.5">
+                {reviews.map((review) => (
+                  <CarouselItem key={review.id} className="pl-3 md:pl-4 md:basis-1/2">
+                    <div className="bg-white rounded-[1.75rem] rounded-tl-none p-4 md:p-5 h-full flex flex-col justify-between shadow-lg border-l-4 border-l-[#FFB800] border-y border-r border-slate-100 hover:border-y-[#FFB800]/40 hover:border-r-[#FFB800]/40 group/card transition-all duration-300 hover:-translate-y-1 relative overflow-hidden text-left">
+                      <Quote className="absolute -top-3 -right-3 h-16 w-16 text-slate-100 opacity-60 group-hover/card:text-[#FFB800]/10 transition-colors duration-300 pointer-events-none" />
 
-                      <button className="text-[8px] font-black text-slate-400 uppercase tracking-widest underline mb-1.5 hover:text-red-600 transition-colors text-left">
-                        Upcoming Tour Dates
-                      </button>
-                      
-                      <h3 className="text-[14px] md:text-base font-black text-slate-900 mb-1.5 md:mb-2 leading-tight line-clamp-1">
-                        {review.title}
-                      </h3>
-                      
-                      <p className="text-[12px] font-medium text-slate-500 leading-snug italic line-clamp-2 mb-3">
-                        "{review.quote}"
-                      </p>
-                      
-                      <button className="text-[8px] font-black text-slate-900 uppercase tracking-widest underline hover:text-red-600 transition-colors">
-                        Read more
-                      </button>
-                    </div>
-
-                    <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
                       <div>
-                        <p className="text-[11px] font-black text-slate-900">{review.author}</p>
-                        <p className="text-[8px] font-bold text-slate-400">{review.date}</p>
+                        {/* Top rating and Tag */}
+                        <div className="flex items-center justify-between mb-2.5 z-10 relative">
+                          <div className="bg-slate-50 border border-slate-100 rounded-full px-2 py-0.5 flex items-center gap-0.5 shadow-sm">
+                            {[...Array(review.rating)].map((_, i) => (
+                              <Star key={i} className="h-2.5 w-2.5 fill-[#FFB800] text-[#FFB800]" />
+                            ))}
+                          </div>
+                          <Badge variant="outline" className="text-[8px] font-black border-amber-200 text-[#0B1B3D] bg-amber-50/50 py-0.5 px-2 rounded-full uppercase tracking-wider">
+                            {review.tag}
+                          </Badge>
+                        </div>
+
+                        {/* Destination breadcrumb/title */}
+                        <div className="flex items-center gap-1 text-slate-400 mb-1">
+                          <MapPin className="h-3 w-3 text-[#FFB800] shrink-0" />
+                          <span className="text-[8px] font-bold uppercase tracking-wider font-sans leading-none">Tours Tour</span>
+                        </div>
+
+                        {/* Title */}
+                        <h3 className="text-xs md:text-sm font-helvetica font-black text-[#0B1B3D] mb-1.5 leading-tight line-clamp-1">
+                          {review.title}
+                        </h3>
+
+                        {/* Quote */}
+                        <p className="text-slate-600 font-sans text-xs md:text-sm leading-relaxed italic line-clamp-2 mb-3.5 relative z-10">
+                          "{review.quote}"
+                        </p>
                       </div>
-                      <div className="flex items-center gap-1.5">
-                        <Avatar className="h-7 w-7 border border-slate-100 shadow-sm">
-                          <AvatarImage src={review.managerAvatar} />
-                          <AvatarFallback className="bg-red-50 text-red-600 font-bold text-[8px]">
-                            {review.manager.charAt(0)}
-                          </AvatarFallback>
-                        </Avatar>
-                        <div className="hidden sm:block">
-                          <p className="text-[8px] font-black text-slate-400 uppercase tracking-widest leading-none mb-0.5">Manager</p>
-                          <p className="text-[10px] font-black text-slate-900 whitespace-nowrap">{review.manager}</p>
+
+                      <div>
+                        {/* Upcoming Tour Dates Button */}
+                        <div className="mb-2.5">
+                          <button className="text-[8px] font-sans font-bold text-slate-400 hover:text-[#0B1B3D] uppercase tracking-wider underline underline-offset-4 decoration-[#FFB800]/40 hover:decoration-[#FFB800] transition-all text-left cursor-pointer font-semibold">
+                            Upcoming Tour Dates
+                          </button>
+                        </div>
+
+                        {/* Bottom author and manager section */}
+                        <div className="pt-2.5 border-t border-slate-100 flex items-center justify-between">
+                          <div>
+                            <p className="text-xs font-sans font-black text-[#0B1B3D]">{review.author}</p>
+                            <p className="text-[8px] font-medium text-slate-400 font-sans">{review.date}</p>
+                          </div>
+
+                          <div className="flex items-center gap-2">
+                            <Avatar className="h-7 w-7 border border-white shadow-md ring-1 ring-slate-100 shrink-0">
+                              <AvatarImage src={review.managerAvatar} />
+                              <AvatarFallback className="bg-amber-100 text-[#0B1B3D] font-bold text-[8px]">
+                                {review.manager.charAt(0)}
+                              </AvatarFallback>
+                            </Avatar>
+                            <div className="text-left">
+                              <p className="text-[8px] font-bold text-slate-400 uppercase tracking-widest leading-none mb-0.5 font-sans">Manager</p>
+                              <p className="text-[9px] font-black text-[#0B1B3D] whitespace-nowrap font-sans">{review.manager}</p>
+                            </div>
+                          </div>
                         </div>
                       </div>
                     </div>
-                  </div>
-                </CarouselItem>
-              ))}
-            </CarouselContent>
-            
-            <CarouselPrevious className="hidden md:flex -left-3 bg-white text-slate-900 border-none shadow-md h-8 w-8 hover:bg-yellow-400" />
-            <CarouselNext className="hidden md:flex -right-3 bg-white text-slate-900 border-none shadow-md h-8 w-8 hover:bg-yellow-400" />
-          </Carousel>
-        </div>
-
-        {/* Footer Button */}
-        <div className="flex justify-center mt-6 md:mt-8">
-          <Button className="bg-yellow-400 hover:bg-yellow-500 text-slate-900 font-black px-6 py-4 md:py-5 h-auto rounded-lg shadow-md shadow-yellow-400/20 transition-all hover:-translate-y-1 uppercase tracking-widest text-[9px] border-none">
-            Read 15K+ Reviews
-          </Button>
-        </div>
+                  </CarouselItem>
+                ))}
+              </CarouselContent>
+            </div>
+          </div>
+        </Carousel>
       </div>
     </section>
   )

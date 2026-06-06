@@ -5,7 +5,6 @@ import { RecommendedPackages } from "@/app/components/recommended-packages";
 import { CorporateAndMostLoved } from "@/app/components/corporate-most-loved";
 import { Testimonials } from "@/app/components/testimonials";
 import { PartnerBanner } from "@/app/components/partner-banner";
-import { CityPackages } from "@/app/components/city-packages";
 import { InclusionsAndAbout } from "@/app/components/inclusions-about";
 import { Footer } from "@/app/components/footer";
 
@@ -18,7 +17,6 @@ export default function Home() {
       <FeaturedTours />
       <CorporateAndMostLoved />
       <Testimonials />
-      <CityPackages />
       <PartnerBanner />
       <InclusionsAndAbout />
       <Footer />

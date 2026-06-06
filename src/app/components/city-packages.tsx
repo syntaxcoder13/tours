@@ -39,7 +39,7 @@ export function CityPackages() {
         {/* Header Section */}
         <div className="mb-10 max-w-4xl">
           <h2 className="text-2xl md:text-3xl font-black text-slate-900 mb-4 leading-tight">
-            Tripusers offers <span className="text-red-600">∞</span> <span className="underline decoration-slate-900 underline-offset-4">All Inclusive</span> tour packages
+            Tours offers <span className="text-red-600">∞</span> <span className="underline decoration-slate-900 underline-offset-4">All Inclusive</span> tour packages
           </h2>
           <p className="text-slate-500 font-bold text-sm md:text-base leading-relaxed mb-6">
             No matter where you are in India or around the World, Choose from a wide range of tours, conveniently departing from your city.
@@ -93,7 +93,7 @@ export function CityPackages() {
                 </CarouselItem>
               ))}
             </CarouselContent>
-            
+
             <CarouselPrevious className="hidden md:flex -left-4 bg-white text-slate-900 border-none shadow-xl hover:bg-yellow-400" />
             <CarouselNext className="hidden md:flex -right-4 bg-white text-slate-900 border-none shadow-xl hover:bg-yellow-400" />
           </Carousel>

@@ -17,7 +17,7 @@ import Autoplay from "embla-carousel-autoplay"
 const partners = [
   {
     title: "Book Experiences, Attractions, Activities in Malaysia & Beyond.",
-    subtitle: "Malaysia Airlines brings you epic adventures in partnership with Tripusers.",
+    subtitle: "Malaysia Airlines brings you epic adventures in partnership with Tours.",
     image: "https://images.pexels.com/photos/2341830/pexels-photo-2341830.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
     logo: "https://upload.wikimedia.org/wikipedia/en/thumb/4/41/Malaysia_Airlines_Logo.svg/1200px-Malaysia_Airlines_Logo.svg.png",
     buttonText: "Explore Tours"
@@ -55,21 +55,21 @@ export function PartnerBanner() {
                   fill
                   className="object-cover"
                 />
-                
+
                 {/* Overlay */}
                 <div className="absolute inset-0 bg-gradient-to-r from-slate-900/80 via-slate-900/40 to-transparent" />
 
                 {/* Content Container */}
                 <div className="relative h-full container mx-auto px-6 md:px-16 flex flex-col justify-center">
                   <div className="max-w-2xl space-y-4">
-                    <motion.h2 
+                    <motion.h2
                       initial={{ opacity: 0, x: -20 }}
                       whileInView={{ opacity: 1, x: 0 }}
                       className="text-xl md:text-3xl font-black text-white leading-tight"
                     >
                       {partner.title}
                     </motion.h2>
-                    <motion.p 
+                    <motion.p
                       initial={{ opacity: 0, x: -20 }}
                       whileInView={{ opacity: 1, x: 0 }}
                       transition={{ delay: 0.1 }}
@@ -93,18 +93,17 @@ export function PartnerBanner() {
                 {/* Progress Indicator */}
                 <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2">
                   {partners.map((_, idx) => (
-                    <div 
+                    <div
                       key={idx}
-                      className={`h-1 rounded-full transition-all duration-300 ${
-                        i === idx ? "w-8 bg-yellow-400" : "w-2 bg-white/30"
-                      }`}
+                      className={`h-1 rounded-full transition-all duration-300 ${i === idx ? "w-8 bg-yellow-400" : "w-2 bg-white/30"
+                        }`}
                     />
                   ))}
                 </div>
               </CarouselItem>
             ))}
           </CarouselContent>
-          
+
           <CarouselPrevious className="left-4 bg-white/10 backdrop-blur-md text-white border-white/20 hover:bg-yellow-400 hover:text-slate-900 hover:border-none opacity-0 group-hover:opacity-100 transition-opacity" />
           <CarouselNext className="right-4 bg-white/10 backdrop-blur-md text-white border-white/20 hover:bg-yellow-400 hover:text-slate-900 hover:border-none opacity-0 group-hover:opacity-100 transition-opacity" />
         </Carousel>

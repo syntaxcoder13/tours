@@ -2,122 +2,224 @@
 
 import * as React from "react"
 import { motion } from "framer-motion"
-import { Building2, UtensilsCrossed, Bus, Users, Map, Plane, ChevronDown } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import {
+  Building2,
+  UtensilsCrossed,
+  Bus,
+  Users,
+  Map,
+  Plane,
+  Bed,
+  Utensils,
+  Compass,
+  Smile,
+  Trophy,
+  Ticket,
+  Briefcase,
+  ShieldCheck,
+  Award,
+  Headphones,
+  ThumbsUp,
+} from "lucide-react"
 
 const inclusions = [
   {
-    icon: Building2,
+    number: "01",
     title: "Accommodation",
-    description: "Comfortable & convenient hotels cherry picked by our hotel management team"
+    description: "Comfortable & convenient hotels carefully selected by our expert hotel management team.",
+    icon: Building2,
+    watermark: Bed,
+    image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&q=80&w=400"
   },
   {
+    number: "02",
+    title: "All Meals",
+    description: "Eat to your heart's content. Breakfast, Lunch, Dinner – all included!",
     icon: UtensilsCrossed,
-    title: "All meals",
-    description: "Eat to your heart's content Breakfast. Lunch. Dinner."
+    watermark: Utensils,
+    image: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&q=80&w=400"
   },
   {
+    number: "03",
+    title: "On-tour Transport",
+    description: "All rail, sea & road transport included in your itinerary for a hassle-free journey.",
     icon: Bus,
-    title: "On-tour transport",
-    description: "Our itineraries include all rail, sea and road transport as part of the itinerary so you can enjoy tension free"
+    watermark: Compass,
+    image: "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&q=80&w=400"
   },
   {
+    number: "04",
+    title: "Tour Managers",
+    description: "Exclusive team of 350+ tour managers specialising in India & World tours.",
     icon: Users,
-    title: "Tour managers",
-    description: "We have an exclusive team of 350 tour managers specialising in India and World tours"
+    watermark: Smile,
+    image: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&q=80&w=400"
   },
   {
+    number: "05",
+    title: "Best Value Itinerary",
+    description: "Our research team curates the most enriching experiences at the best value.",
     icon: Map,
-    title: "Best value itinerary",
-    description: "Our dedicated product & destination research team spends hours curating the best value for money itineraries"
+    watermark: Trophy,
+    image: "https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&q=80&w=400"
   },
   {
+    number: "06",
+    title: "To & Fro Airfare",
+    description: "Airfare included from major hubs across India, unless you choose joining-leaving option.",
     icon: Plane,
-    title: "To and fro airfare",
-    description: "Tripusers tours are inclusive of airfare from many hubs within India unless you pick the joining-leaving option"
+    watermark: Ticket,
+    image: "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&q=80&w=400"
   }
 ]
 
 export function InclusionsAndAbout() {
-  const [isExpanded, setIsExpanded] = React.useState(false)
-
   return (
-    <div className="flex flex-col">
+    <div className="flex flex-col w-full">
       {/* Inclusions Section */}
-      <section className="py-4 md:py-4 bg-slate-50 border-t border-slate-100">
+      <section className="py-16 md:py-20 bg-slate-50 overflow-hidden relative border-t border-slate-100/80">
         <div className="container mx-auto px-4">
-          <div className="text-center mb-16">
-            <h2 className="text-2xl md:text-3xl font-black text-slate-900 mb-2 relative inline-block">
-              All inclusive tours, <span className="text-red-600">Chalo Bag Bharo Nikal Pado!</span>
-              <div className="absolute -bottom-2 left-0 w-full h-1 bg-red-600/20 rounded-full" />
-            </h2>
-          </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-12">
-            {inclusions.map((item, i) => (
-              <motion.div 
-                key={i}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ delay: i * 0.1 }}
-                className="flex items-start gap-6 group"
-              >
-                <div className="h-14 w-14 rounded-2xl bg-white shadow-lg shadow-slate-200/50 flex items-center justify-center shrink-0 border border-slate-100 group-hover:scale-110 group-hover:bg-yellow-400 transition-all duration-300">
-                  <item.icon className="h-6 w-6 text-red-600 group-hover:text-slate-900 transition-colors" />
-                </div>
-                <div className="space-y-2">
-                  <h3 className="text-lg font-black text-slate-900 leading-tight">
-                    {item.title}
-                  </h3>
-                  <p className="text-sm font-bold text-slate-500 leading-relaxed">
-                    {item.description}
-                  </p>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* About SEO Section */}
-      <section className="py-4 md:py-4 bg-white">
-        <div className="container mx-auto px-4 max-w-6xl">
-          <div className="space-y-6">
-            <h2 className="text-2xl md:text-3xl font-black text-slate-900">
-              Find the best travel packages at Tripusers
-            </h2>
-            
-            <div className={`space-y-4 text-sm md:text-base font-medium text-slate-600 leading-loose transition-all duration-500 overflow-hidden ${isExpanded ? "max-h-[2000px]" : "max-h-[300px] md:max-h-[250px] relative"}`}>
-              <p>
-                Booking a travel package when it comes to travelling to new parts of the country or the world is a practice that has slowly gained a lot of popularity. Today, whenever it is about planning a holiday trip, many people have a preferred travel portal in India that is best for their specific needs. Owing to the faith bestowed in our travel services by our patrons, Tripusers has established its niche and is counted among the top 10 travel agencies.
-              </p>
-              <p>
-                We at Tripusers understand that nowadays, travelling has become much more than just visiting a new destination. That is why each of our vacation packages offers you the respite that you anticipate from a holiday. As a well-informed traveller, it is only right to expect more from your travel company in India - we strive to ensure the same for our customers. It is no longer about only conveyance and accommodation. For those who enjoy travelling, the best travel packages are those which can offer them holistic holiday experiences. That is exactly what you get when you opt for the best travel company - Tripusers.
-              </p>
-              <p>
-                Counted among the top 10 travel agencies, Tripusers has all the travel services under one roof. In our constant endeavour to be the best travel company in India, everything that we do is based on creating and setting new benchmarks. With extensive travel know-how, end-to-end travel planning and a wide assortment of travel packages, we are counted among the best travel agents in India that ensure the best holiday experiences.
-              </p>
-              <p className="font-bold text-slate-900 mt-8">
-                What makes us one of the best travel companies in India?
-              </p>
-              <p>
-                Our commitment to excellence and customer satisfaction is what sets us apart. We believe in transparency, quality, and creating memories that last a lifetime. Whether it's a family vacation, a romantic getaway, or a corporate retreat, our team of experts is dedicated to planning the perfect itinerary for you. We handle everything from flights and hotels to local tours and transfers, so you can just "Chalo, Bag Bharo, Nikal Pado!"
-              </p>
-
-              {!isExpanded && (
-                <div className="absolute bottom-0 left-0 w-full h-24 bg-gradient-to-t from-white to-transparent pointer-events-none" />
-              )}
+          {/* Header Section */}
+          <div className="text-center flex flex-col items-center mb-12 space-y-4">
+            {/* Suitcase Badge */}
+            <div className="flex items-center justify-center gap-4 w-full max-w-xs">
+              <div className="h-px bg-amber-200 flex-1" />
+              <div className="h-8 w-8 rounded-lg bg-amber-50 border border-amber-200 flex items-center justify-center shrink-0">
+                <Briefcase className="h-4 w-4 text-[#FFB800]" />
+              </div>
+              <div className="h-px bg-amber-200 flex-1" />
             </div>
 
-            <Button 
-              variant="ghost" 
-              onClick={() => setIsExpanded(!isExpanded)}
-              className="group text-slate-900 font-black hover:bg-slate-50 transition-all p-0 hover:p-4 rounded-xl"
-            >
-              {isExpanded ? "Read Less" : "Read More"}
-              <ChevronDown className={`ml-2 h-4 w-4 transition-transform duration-300 ${isExpanded ? "rotate-180" : "group-hover:translate-y-1"}`} />
-            </Button>
+            <h2 className="text-2xl sm:text-3.5xl md:text-5xl font-helvetica font-black tracking-tight leading-tight text-[#0B1B3D] max-w-4xl relative text-center w-full flex flex-col items-center gap-2 md:gap-3">
+              <span>All inclusive tours,</span>
+              <span className="relative inline-block text-[#EF4444] whitespace-nowrap">
+                Let's Pack Our Bag & Get Ready To Explore!
+                {/* Yellow hand-drawn highlight brush underline */}
+                <svg className="absolute left-0 -bottom-3 w-full h-3 text-[#FFB800] overflow-visible" viewBox="0 0 100 10" preserveAspectRatio="none">
+                  <path d="M0,5 Q50,8 100,5" stroke="currentColor" strokeWidth="4" fill="none" strokeLinecap="round" />
+                </svg>
+                {/* Spark / Accent ticks */}
+                <span className="absolute -top-3 -right-4 text-[#FFB800] animate-pulse">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" className="transform rotate-12">
+                    <line x1="12" y1="2" x2="12" y2="6" />
+                    <line x1="4.22" y1="4.22" x2="7.05" y2="7.05" />
+                    <line x1="19.78" y1="4.22" x2="16.95" y2="7.05" />
+                  </svg>
+                </span>
+              </span>
+            </h2>
+            <p className="text-slate-500 font-sans text-sm md:text-base max-w-xl">
+              Everything you need for a perfect vacation, included in your package.
+            </p>
           </div>
+
+          {/* Cards Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto px-2">
+            {inclusions.map((item, i) => {
+              const IconComponent = item.icon
+              const WatermarkComponent = item.watermark
+              return (
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.05 }}
+                  className="flex flex-col sm:flex-row rounded-[2rem] overflow-hidden bg-white border border-slate-100 shadow-[0_10px_30px_rgba(0,0,0,0.02)] hover:shadow-xl hover:border-slate-200/80 transition-all duration-300 relative group min-h-[180px]"
+                >
+                  {/* Left Side (Image Panel) */}
+                  <div className="sm:w-[35%] relative min-h-[140px] sm:min-h-full overflow-hidden shrink-0">
+                    <img
+                      src={item.image}
+                      alt={item.title}
+                      className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </div>
+
+                  {/* Overlapping Badge Icon */}
+                  <div className="absolute left-[35%] top-1/2 -translate-y-1/2 -translate-x-1/2 z-20 hidden sm:flex h-11 w-11 rounded-full bg-white shadow-md items-center justify-center border border-slate-100 shrink-0">
+                    <IconComponent className="h-5 w-5 text-red-600" />
+                  </div>
+
+                  {/* Right Side (Content Panel) */}
+                  <div className="sm:w-[65%] p-6 flex flex-col justify-center relative text-left bg-white grow">
+                    {/* Big Transparent Number */}
+                    <span className="absolute top-4 right-4 text-3xl font-helvetica font-black text-slate-100 select-none z-0">
+                      {item.number}
+                    </span>
+
+                    {/* Faint Watermark Illustration */}
+                    <WatermarkComponent className="absolute bottom-3 right-3 text-red-600/[0.03] h-14 w-14 pointer-events-none select-none z-0" />
+
+                    {/* Content */}
+                    <h3 className="text-base font-helvetica font-black text-[#0B1B3D] mb-1.5 z-10 relative">
+                      {item.title}
+                    </h3>
+                    <p className="text-xs font-sans font-semibold text-slate-500 leading-relaxed z-10 relative max-w-[95%]">
+                      {item.description}
+                    </p>
+                  </div>
+                </motion.div>
+              )
+            })}
+          </div>
+
+          {/* Horizontal Features Bar */}
+          <div className="max-w-7xl mx-auto mt-16 bg-white border border-slate-100 rounded-2xl md:rounded-full p-6 md:px-8 md:py-5 shadow-[0_10px_30px_rgba(0,0,0,0.01)] flex flex-col md:flex-row md:items-center justify-between gap-6 md:gap-4">
+
+            {/* Feature 1 */}
+            <div className="flex items-center gap-4 text-left">
+              <div className="h-10 w-10 rounded-full bg-red-50 flex items-center justify-center shrink-0">
+                <ShieldCheck className="h-5 w-5 text-red-500" />
+              </div>
+              <div>
+                <p className="text-xs md:text-sm font-sans font-black text-[#0B1B3D]">100% Hassle-Free</p>
+                <p className="text-[10px] md:text-xs font-bold text-slate-400 font-sans leading-none mt-1">Relax, we take care of everything</p>
+              </div>
+            </div>
+
+            <div className="hidden md:block w-px h-8 bg-slate-100 shrink-0" />
+
+            {/* Feature 2 */}
+            <div className="flex items-center gap-4 text-left">
+              <div className="h-10 w-10 rounded-full bg-red-50 flex items-center justify-center shrink-0">
+                <Award className="h-5 w-5 text-red-500" />
+              </div>
+              <div>
+                <p className="text-xs md:text-sm font-sans font-black text-[#0B1B3D]">No Hidden Costs</p>
+                <p className="text-[10px] md:text-xs font-bold text-slate-400 font-sans leading-none mt-1">What you see is what you pay</p>
+              </div>
+            </div>
+
+            <div className="hidden md:block w-px h-8 bg-slate-100 shrink-0" />
+
+            {/* Feature 3 */}
+            <div className="flex items-center gap-4 text-left">
+              <div className="h-10 w-10 rounded-full bg-red-50 flex items-center justify-center shrink-0">
+                <Headphones className="h-5 w-5 text-red-500" />
+              </div>
+              <div>
+                <p className="text-xs md:text-sm font-sans font-black text-[#0B1B3D]">24/7 Support</p>
+                <p className="text-[10px] md:text-xs font-bold text-slate-400 font-sans leading-none mt-1">We're with you, always</p>
+              </div>
+            </div>
+
+            <div className="hidden md:block w-px h-8 bg-slate-100 shrink-0" />
+
+            {/* Feature 4 */}
+            <div className="flex items-center gap-4 text-left">
+              <div className="h-10 w-10 rounded-full bg-red-50 flex items-center justify-center shrink-0">
+                <ThumbsUp className="h-5 w-5 text-red-500" />
+              </div>
+              <div>
+                <p className="text-xs md:text-sm font-sans font-black text-[#0B1B3D]">Trusted by Thousands</p>
+                <p className="text-[10px] md:text-xs font-bold text-slate-400 font-sans leading-none mt-1">Happy travellers across the globe</p>
+              </div>
+            </div>
+
+          </div>
+
         </div>
       </section>
     </div>

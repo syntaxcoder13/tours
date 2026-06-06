@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Inter } from "next/font/google";
+import { Geist, Geist_Mono, Inter, Caveat } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 
-const inter = Inter({subsets:['latin'],variable:'--font-sans'});
+const inter = Inter({ subsets: ['latin'], variable: '--font-sans' });
+const caveatFont = Caveat({ subsets: ['latin'], variable: '--font-caveat' });
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -16,8 +17,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Tripusers - Best Travel Deals",
-  description: "Tripusers is a leading online travel agency that provides best travel deals on flights, hotels, holidays, and more.",
+  title: "Tours - Best Travel Deals",
+  description: "Tours is a leading online travel agency that provides best travel deals on flights, hotels, holidays, and more.",
 };
 
 import { Header } from "@/app/components/header";
@@ -31,7 +32,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={cn("h-full", "antialiased", geistSans.variable, geistMono.variable, "font-sans", inter.variable)}
+      className={cn("h-full", "antialiased", geistSans.variable, geistMono.variable, "font-sans", inter.variable, caveatFont.variable)}
     >
       <body className="min-h-full flex flex-col pb-16 md:pb-0">
         <Header />

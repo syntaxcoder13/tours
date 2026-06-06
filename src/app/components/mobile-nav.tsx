@@ -37,8 +37,10 @@ const navItems = [
 export function MobileNav() {
   const pathname = usePathname()
 
+  if (pathname === "/login" || pathname === "/signup") return null
+
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-50 block md:hidden bg-white border-t border-slate-200 pb-safe shadow-[0_-2px_10px_rgba(0,0,0,0.05)]">
+    <nav className="fixed bottom-0 left-0 right-0 z-50 block md:hidden bg-white/70 backdrop-blur-xl border-t border-slate-200/50 pb-safe shadow-[0_-4px_20px_rgba(0,0,0,0.03)] font-helvetica">
       <div className="flex items-center justify-around h-16">
         {navItems.map((item) => {
           const Icon = item.icon
